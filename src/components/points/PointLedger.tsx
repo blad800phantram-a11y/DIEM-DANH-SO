@@ -75,14 +75,6 @@ export const PointLedger: React.FC<PointLedgerProps> = ({ currentUser }) => {
     .filter(t => t.status === 'confirmed')
     .reduce((sum, t) => sum + (t.points || 0), 0);
 
-
-
-    if (pts >= 30) return { label: 'Xuất sắc', color: 'bg-emerald-100 text-emerald-800' };
-    if (pts >= 20) return { label: 'Tốt', color: 'bg-blue-100 text-blue-800' };
-    if (pts >= 10) return { label: 'Khá', color: 'bg-amber-100 text-amber-800' };
-    return { label: 'Trung bình', color: 'bg-slate-100 text-slate-700' };
-  };
-
   const handleExportCSV = () => {
     exportPointTransactionsToCSV(filteredTransactions, 'bang_tong_hop_ngay_cong_tac_xa_hoi.csv');
   };
@@ -231,7 +223,6 @@ export const PointLedger: React.FC<PointLedgerProps> = ({ currentUser }) => {
                   <th className="py-2.5 px-3.5">Lớp / Chi đoàn</th>
                   <th className="py-2.5 px-3.5 text-center">Số hoạt động</th>
                   <th className="py-2.5 px-3.5 text-right">Tổng ngày CTXH</th>
-                  <th className="py-2.5 px-3.5 text-center">Xếp loại</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
@@ -248,11 +239,6 @@ export const PointLedger: React.FC<PointLedgerProps> = ({ currentUser }) => {
                       </td>
                       <td className="py-2.5 px-3.5 text-right font-extrabold text-blue-700 text-sm">
                         {m.total_points} ngày
-                      </td>
-                      <td className="py-2.5 px-3.5 text-center">
-
-
-                        </span>
                       </td>
                     </tr>
                   );
